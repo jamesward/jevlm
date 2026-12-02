@@ -17,7 +17,7 @@ libraryDependencies ++= Seq(
 
   "dev.zio" %% "zio-test" % ("dev.zio" %% "zio").version % Test,
   "dev.zio" %% "zio-test-sbt" % ("dev.zio" %% "zio").version % Test,
-  "com.jamesward" %% "zio-evals" % "0.3.0" % Test,
+  "com.jamesward" %% "zio-evals" % "0.4.0" % Test,
 )
 
 fork := true
@@ -28,7 +28,7 @@ addCommandAlias("dev", "~runReload")
 
 // Agent Skills are extracted for coding agents and stay off the application classpath.
 skillsJarsOutputDir := Some(file(".kiro/skills"))
-libraryDependencies += "com.jamesward" % "skills" % "0.0.27" % Skills
+libraryDependencies += "com.jamesward" % "skills" % "0.0.29" % Skills
 
 // sbt-dotenv: the forked test JVM gets `.env`'s variables (TYPESAFE_API_KEY), so the live
 // integration spec runs locally; `.env` is gitignored.

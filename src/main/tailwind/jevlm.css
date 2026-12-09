@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* What Tailwind's utilities don't say: the page's own rules. */
+@layer base {
+  body {
+    background:
+      radial-gradient(circle at 8% -10%, rgba(34,211,238,.14), transparent 32rem),
+      radial-gradient(circle at 90% 15%, rgba(99,102,241,.10), transparent 30rem),
+      #080b12;
+  }
+}
+
+@layer components {
+  .panel { background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.025)); box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+  .response { overflow-wrap: anywhere; }
+  .word-token { animation: wordIn .32s cubic-bezier(.2,.8,.2,1) both; }
+}
+
+@keyframes wordIn { from { opacity: 0; filter: blur(5px); transform: translateY(5px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+@keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+
+/* The connection's state (the client sets `generating`, `complete` or `failed` on #connection). Outside any layer, so
+   it wins over the dot's `bg-slate-600` utility. */
+.generating .status-dot { background: #67e8f9; box-shadow: 0 0 18px rgba(103,232,249,.8); animation: pulse 1.25s ease-in-out infinite; }
+.complete .status-dot { background: #34d399; }
+.failed .status-dot { background: #fb7185; }

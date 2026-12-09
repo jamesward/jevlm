@@ -47,6 +47,8 @@ Every Jev exchange logs its complete JSON request and complete decoded response 
 
 Open <http://localhost:8080>.
 
+The page's stylesheet is compiled in the build by [sbt-tailwind4s](https://github.com/jamesward/tailwind4s) from `src/main/tailwind/jevlm.css`, with its classes (`tw"…"`) checked when they compile. Its script is Scala.js, in `client/`. The server serves both from `/static`.
+
 ## Test and package
 
 ```bash

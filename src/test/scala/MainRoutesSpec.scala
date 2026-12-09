@@ -29,6 +29,24 @@ object MainRoutesSpec extends ZIOSpecDefault:
         body.contains("event: done"),
       )
     },
+    test("serves the page with its compiled stylesheet and script") {
+      for
+        page <- run(Request.get("/")).flatMap(_.body.asString.orDie)
+        css <- run(Request.get("/static/jevlm.css"))
+        cssBody <- css.body.asString.orDie
+        js <- run(Request.get("/static/jevlm.js"))
+        jsBody <- js.body.asString.orDie
+      yield assertTrue(
+        page.contains("""href="/static/jevlm.css""""),
+        page.contains("""src="/static/jevlm.js""""),
+        css.status.code == Status.Ok.code,
+        cssBody.contains(".bg-cyan-300"), // the page's
+        cssBody.contains(".inline-block"), // the script's
+        cssBody.contains(".word-token"), // the stylesheet's own
+        js.status.code == Status.Ok.code,
+        jsBody.contains("/api/generate"),
+      )
+    },
     test("rejects an empty prompt before invoking generation") {
       for
         response <- run(Request.post("/api/generate", Body.fromString("   ")))

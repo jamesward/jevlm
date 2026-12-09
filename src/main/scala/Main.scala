@@ -3,7 +3,12 @@ import zio.*
 import zio.http.*
 
 object Main extends ZIOAppDefault:
-  val routes: Routes[WordGenerator, Nothing] = Routes(
+  // the page's stylesheet (tailwind4s) and script (`client`), resources under `jevlm/`; asked for again each time
+  // (no-cache), so a browser doesn't keep an old build's script
+  private val assets: Routes[Any, Nothing] =
+    Routes.serveResources(Path.empty / "static", "jevlm") @@ Middleware.addHeader(Header.CacheControl.NoCache)
+
+  val routes: Routes[WordGenerator, Nothing] = assets ++ Routes(
     Method.GET / Root -> handler(Response.html(UI.index)),
     Method.GET / "api" / "health" -> handler(Response.json("{\"status\":\"ok\"}")),
     Method.POST / "api" / "generate" -> Handler.fromFunctionZIO[Request]: request =>

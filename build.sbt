@@ -44,8 +44,20 @@ lazy val root = (project in file("."))
       "com.jamesward" %% "zio-evals" % "0.4.0" % Test,
     ),
     tailwind4sTarget := (Compile / resourceManaged).value / "jevlm",
-    // the client's script, linked for release, as the resource `jevlm/jevlm.js`
-    Compile / unmanagedResourceDirectories +=
-      (client / Compile / fullLinkJS / scalaJSLinkerOutputDirectory).value.getParentFile,
-    Compile / unmanagedResources := (Compile / unmanagedResources).dependsOn(client / Compile / fullLinkJS).value,
+    // the client's script, linked for release, as the resource `jevlm/jevlm.js`, and scanned for its classes. Both
+    // take the file from the link's result: a resource directory's listing doesn't wait for the link, so on a clean
+    // build it could miss the script.
+    Compile / resourceGenerators += Def.task {
+      val script = linkedScript.value
+      val resource = (Compile / resourceManaged).value / "jevlm" / script.getName
+      IO.copyFile(script, resource)
+      Seq(resource)
+    }.taskValue,
+    tailwind4sScan := Def.uncached(tailwind4sScan.value :+ linkedScript.value),
   )
+
+// `client`'s release link's one script
+lazy val linkedScript = Def.task {
+  (client / Compile / fullLinkJS).value
+  (client / Compile / fullLinkJS / scalaJSLinkerOutputDirectory).value / "jevlm.js"
+}

@@ -15,7 +15,7 @@ addCommandAlias("dev", "~runReload")
 
 // Agent Skills are extracted for coding agents and stay off the application classpath.
 skillsJarsOutputDir := Some(file(".kiro/skills"))
-libraryDependencies += "com.jamesward" % "skills" % "0.0.33" % Skills
+libraryDependencies += "com.jamesward" % "skills" % "0.0.34" % Skills
 
 // sbt-dotenv: the forked test JVM gets `.env`'s variables (TYPESAFE_API_KEY), so the live
 // integration spec runs locally; `.env` is gitignored.
@@ -37,11 +37,11 @@ lazy val root = (project in file("."))
     run / aggregate := false,
     runReload / aggregate := false,
     libraryDependencies ++= Seq(
-      "com.jamesward" %% "zio-decisions" % "0.2.0",
+      "com.jamesward" %% "zio-decisions" % "0.2.1",
 
       "dev.zio" %% "zio-test" % ("dev.zio" %% "zio").version % Test,
       "dev.zio" %% "zio-test-sbt" % ("dev.zio" %% "zio").version % Test,
-      "com.jamesward" %% "zio-evals" % "0.6.0" % Test,
+      "com.jamesward" %% "zio-evals" % "0.7.0" % Test,
     ),
     tailwind4sTarget := (Compile / resourceManaged).value / "jevlm",
     // the client's script, linked for release, as the resource `jevlm/jevlm.js`, and scanned for its classes. Both
